@@ -1,18 +1,9 @@
 #include <stdio.h>
 #include <string.h>
-typedef struct {
-    char placa[8];
-    char marca[30];
-    char modelo[30];
-    int ano;
-}Veiculos;
+#include "veiculos.h" //adiciona o arquivo com os protótipos das funções e o struct
+
 // Protótipos das funções
-void exibirmenu();
-void exibirRelatorios();
-void selecionarmenu(int opcao);
-void cadastrarveiculo();
-int verificarplaca(char *placa);
-void cadastrarnoarquivo(Veiculos veiculo);
+
 int main() {
     int opcao = 0;
     // Loop principal do menu
