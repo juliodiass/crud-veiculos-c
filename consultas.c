@@ -116,8 +116,79 @@ void buscarVeiculo(void) {
     fclose(arquivo);
 }
 
-/* Alteracao de veiculos */
-int alterarVeiculo(Veiculos *veiculos, int quantidade) {
-    // Desenvolver aqui
-    return 0;
+// Alteração de dados de veiculos cadastrados
+void alterarVeiculo(void) {
+
+    // Abre o arquivo para somente leitura e escrita 
+    FILE *arquivo = fopen("veiculos.bin", "r+b"); 
+
+    // Verifica se o arquivo foi aberto corretamente
+    if (arquivo == NULL) {
+        printf("Nenhum veiculo cadastrado.\n");
+        return;
+    }
+
+    char placa[8];// Cria uma variável para armazenar a placa informada pelo usuário
+    Veiculos veiculo;// Cria uma variável para armazenar os dados do veículo
+    long posicao; // Armazena a posição do veículo dentro do arquivo
+
+    // Solicita a placa do veículo que deseja alterar
+    printf("Digite a placa do veiculo: ");
+    scanf(" %7s", placa);
+
+    // Procura o veículo no arquivo e retorna sua posição
+    posicao = buscarPorPlaca(arquivo, placa);
+
+    // Verifica se o veículo foi encontrado
+    if (posicao == -1) {
+        printf("Veiculo nao encontrado.\n");
+        fclose(arquivo);
+        return;
+    }
+
+    // Volta o ponteiro para o início do registro encontrado
+    fseek(arquivo, posicao, SEEK_SET);
+
+    // Lê os dados atuais do veículo
+    if (fread(&veiculo, sizeof(Veiculos), 1, arquivo) != 1) {
+        printf("Erro ao ler os dados do veiculo.\n");
+        fclose(arquivo);
+        return;
+    }
+
+    // Solicita os novos dados do veículo
+     printf("Digite a nova marca: "); 
+    if (scanf(" %29[^\n]", veiculo.marca) != 1) { // Lê a nova marca, permitindo espaços, e verifica a leitura.
+        printf("Erro ao ler a marca.\n"); 
+        fclose(arquivo); 
+        return; 
+    }
+
+    printf("Digite o novo modelo: "); 
+    if (scanf(" %29[^\n]", veiculo.modelo) != 1) { // Lê o novo modelo, permitindo espaços, e verifica a leitura. 
+        printf("Erro ao ler o modelo.\n"); 
+        fclose(arquivo); 
+        return; 
+    }
+
+    printf("Digite o novo ano: "); 
+    if (scanf("%d", &veiculo.ano) != 1) { // Lê o ano e verifica se foi digitado um número inteiro.
+        printf("Ano invalido.\n"); 
+        fclose(arquivo); 
+        return; 
+    }
+
+    // Volta novamente para o início do registro
+    fseek(arquivo, posicao, SEEK_SET);
+
+    // Sobrescreve os dados antigos com os novos
+    if (fwrite(&veiculo, sizeof(Veiculos), 1, arquivo) == 1) {
+        printf("Veiculo alterado com sucesso!\n");
+    } 
+    else {
+        printf("Erro ao alterar veiculo.\n");
+    }
+
+    // Fecha o arquivo
+    fclose(arquivo);
 }
