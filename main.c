@@ -38,18 +38,48 @@ void selecionarmenu(int opcao){
             printf("\n===== Cadastro de veiculos =====\n");
             cadastrarveiculo();
             break;
-        case 2:
+       case 2:
             printf("\n===== Listar veiculos =====\n");
+            listarVeiculos();
             break;
         case 3:
             printf("\n===== Buscar veiculo =====\n");
+            buscarVeiculo();
             break;
         case 4:
             printf("\n===== Alterar veiculo =====\n");
+            alterarVeiculo();
             break;
-        case 5:
-            printf("\n===== Relatorios =====\n");
-            break;
+        case 5: {
+    int opcaoRelatorio;
+
+    do {
+        exibirRelatorios();
+
+        printf("Escolha uma opcao: ");
+        scanf("%d", &opcaoRelatorio);
+
+        switch(opcaoRelatorio) {
+            case 1:
+                relatorioPorMarca();
+                break;
+
+            case 2:
+                relatorioPorAno();
+                break;
+
+            case 0:
+                printf("Voltando ao menu principal...\n");
+                break;
+
+            default:
+                printf("Opcao invalida. Tente novamente.\n");
+        }
+
+    } while(opcaoRelatorio != 0);
+
+    break;
+}
         case 6:
             printf("Voce saiu do sistema.\n");
             break;
