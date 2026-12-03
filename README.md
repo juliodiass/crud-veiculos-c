@@ -73,3 +73,25 @@ Projeto desenvolvido em colaboração por:
 ## Objetivo
 
 Aplicar conhecimentos da linguagem C no desenvolvimento colaborativo de um sistema funcional, utilizando modularização, manipulação de arquivos binários, estruturas de dados e controle de versão com Git e GitHub.
+
+## Demonstração
+
+As imagens abaixo foram capturadas durante testes interativos do programa.
+
+### Menu principal
+![Menu principal](assets/01-menu-principal.png)
+
+### Listagem de veículos
+![Listagem de veículos](assets/02-listagem-veiculos.png)
+
+### Busca por placa
+![Busca por placa](assets/03-busca-por-placa.png)
+
+### Alteração de veículo
+![Alteração de veículo](assets/04-alteracao-veiculo.png)
+
+### Relatório por marca
+![Relatório por marca](assets/05-relatorio-por-marca.png)
+
+### Validação de placa duplicada
+![Validação de placa duplicada](assets/06-bloqueio-placa-duplicada.png)
