@@ -126,6 +126,9 @@ void relatorioPorAno(){
     printf("Digite o ano de fabricacao: ");
     scanf("%d", &ano);
 
+    // Organiza os veículos pelo modelo em ordem alfabética
+    ordenarPorModelo(veiculos, quantidade);
+
     printf("\nVeiculos fabricados em %d:\n", ano);
 
     // Percorre o vetor procurando os veiculos do ano informado
